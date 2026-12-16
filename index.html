@@ -958,6 +958,50 @@ html:root body.bg-preto .pal-grafite{--accent:#9aa5b8;--accent-bg:#2a303c;--acce
   .hj-dur .hj-it .h{width:18px}
   .hj-head{margin-bottom:8px}.hj-chips{margin-bottom:8px}
 }
+/* ===== v45: paleta e menu escuro ===== */
+:root{--bg:#f5f4f8;--surface2:#eeebf6;--text:#231f3a;--text2:#4a4668;--text3:#6c6890;
+ --border:rgba(35,31,58,.11);--border2:rgba(35,31,58,.22);
+ --accent:#6a5acd;--accent-bg:#ebe8fa;--accent-text:#4e3fb0;--teal:#2a9d8f}
+@media(min-width:768px){
+  .mod-nav{background:#241f45;border-right:none;padding-top:18px}
+  .mn{flex:none;padding:11px 18px;color:#b4afdb;border-left-color:transparent}
+  .mn.active{background:#3a3270;color:#fff;border-left-color:#a99cff}
+  .mn:hover{color:#fff}
+  .nav-tg{background:#322b63;border-color:transparent;color:#cfcbe8}
+  #nav-extra{padding:6px 14px 10px;color:#cfcbe8}
+  #nav-extra .lab{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#8f8ab8;margin:16px 4px 6px}
+  #nav-extra .cat{display:flex;align-items:center;gap:9px;padding:6px 8px;font-size:12px;border-radius:8px;cursor:pointer;color:#cfcbe8}
+  #nav-extra .cat:hover{background:#322b63}
+  #nav-extra .cat.on{background:#3a3270;color:#fff;font-weight:600}
+  #nav-extra .cat i{width:11px;height:11px;border-radius:4px;flex:none}
+  #nav-extra .cat b{margin-left:auto;font-weight:500;color:#9a95c4}
+  #nav-extra .lp{padding:5px 8px;font-size:11.5px;cursor:pointer;border-radius:8px}
+  #nav-extra .lp:hover{background:#322b63}
+  #nav-extra .lp .bar{height:4px;background:#3a3270;border-radius:3px;margin-top:4px}
+  #nav-extra .lp .bar i{display:block;height:100%;background:#a99cff;border-radius:3px}
+  body.nav-min #nav-extra{display:none}
+}
+@media(max-width:767px){#nav-extra{display:none}}
+.hj-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.hj-kpi>div{background:var(--surface);border:.5px solid var(--border);border-radius:12px;padding:9px 11px}
+.hj-kpi b{display:block;font-size:19px;font-weight:600;color:var(--text)}
+.hj-kpi span{font-size:11px;color:var(--text3)}
+.lp-row{margin-bottom:9px}
+.lp-row:last-child{margin-bottom:0}
+#mod-geral .content{max-width:1500px}
+.geral-2c{display:block}
+@media(min-width:1000px){.geral-2c{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}}
+.gv{position:relative;--gvl:130px}
+@media(min-width:768px){.gv{--gvl:210px}}
+.gv-r{display:flex;align-items:center;min-height:30px;border-top:.5px solid var(--border)}
+.gv-ax{border-top:none;min-height:22px}
+.gv-l{width:var(--gvl);flex:none;font-size:12px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gv-t{flex:1;position:relative;height:22px;min-width:0}
+.gv-m{display:flex;font-size:11px;font-weight:600;color:var(--text3);height:auto}
+.gv-m div{border-left:.5px solid var(--border);padding-left:6px}
+.gv-bar{position:absolute;top:3px;height:16px;border-radius:5px;color:#fff;font-size:10px;font-weight:600;padding:0 6px;line-height:16px;overflow:hidden;white-space:nowrap}
+.gv-hoje{position:absolute;top:0;bottom:0;width:2px;background:#e5484d;pointer-events:none}
+.gv-m div{overflow:hidden;white-space:nowrap;text-overflow:clip}
 </style>
 </head>
 <body>
@@ -968,6 +1012,9 @@ html:root body.bg-preto .pal-grafite{--accent:#9aa5b8;--accent-bg:#2a303c;--acce
     <button class="nav-tg" id="nav-tg" onclick="navToggle()" aria-label="Recolher menu" title="Recolher ou expandir o menu"><i class="ti ti-layout-sidebar-left-collapse"></i><span>recolher</span></button>
     <button class="mn active" onclick="showMod('inicio',this)" aria-label="Início">
       <i class="ti ti-home"></i>Início
+    </button>
+    <button class="mn" onclick="showMod('geral',this)" aria-label="Visão geral">
+      <i class="ti ti-layout-dashboard"></i>Visão
     </button>
     <button class="mn" onclick="showMod('financas',this)" aria-label="Finanças">
       <i class="ti ti-wallet"></i>Finanças
@@ -984,6 +1031,7 @@ html:root body.bg-preto .pal-grafite{--accent:#9aa5b8;--accent-bg:#2a303c;--acce
     <button class="mn" onclick="showMod('metas',this)" aria-label="Hábitos e metas">
       <i class="ti ti-target"></i>Hábitos
     </button>
+      <div id="nav-extra"></div>
   </nav>
 
   <!-- MÓDULO: INÍCIO -->
@@ -1439,6 +1487,13 @@ html:root body.bg-preto .pal-grafite{--accent:#9aa5b8;--accent-bg:#2a303c;--acce
       <button class="nb" onclick="showMtScreen('metas',this)"><i class="ti ti-target"></i>Metas</button>
       <button class="nb" onclick="showMtScreen('rev',this)"><i class="ti ti-notebook"></i>Revisão</button>
     </nav>
+  </div>
+
+  <div id="mod-geral" class="module">
+    <div class="topbar">
+      <div><div class="topbar-title">Visão geral</div><div class="topbar-sub">longo prazo, áreas e hábitos</div></div>
+    </div>
+    <div class="content"><div id="geral-root"></div></div>
   </div>
 
   <!-- MODAL CORES -->
@@ -2817,6 +2872,7 @@ function showMod(id, btn) {
   if(id==='leitura') renderLeitura();
   if(id==='faculdade'){try{initCronCadSel();renderEstudoCal();}catch(e){}}
   if(id==='metas') renderMetas();
+  if(id==='geral') renderGeral();
 }
 
 /* TREINO */
@@ -4463,7 +4519,7 @@ function renderInicioLeitura(){
       html+=`<div class="row"><span class="rl" style="font-weight:500">${l.titulo}<span style="font-size:11px;font-weight:400;color:var(--text3);margin-left:6px">${l.autor||''}</span></span><span class="rv" style="color:#f59e42;font-size:11px">${stars}</span></div>`;
     });
   }
-  html+=`<button class="btn bp" style="margin-top:8px;font-size:12px" onclick="showMod('leitura',document.querySelectorAll('.mn')[3])"><i class="ti ti-book"></i>ver biblioteca</button></div>`;
+  html+=`<button class="btn bp" style="margin-top:8px;font-size:12px" onclick="showMod('leitura',document.querySelectorAll('.mn')[4])"><i class="ti ti-book"></i>ver biblioteca</button></div>`;
   return html;
 }
 function renderInicioTarefas(){
@@ -4477,7 +4533,7 @@ function renderInicioTarefas(){
   return`<div class="card"><div class="ctitle"><i class="ti ti-home-2"></i>casa — tarefas de hoje</div>
     <div class="pw" style="margin-bottom:6px"><div class="pl"><span>${doneHoje} de ${total} tarefas diárias</span><span style="color:${pct===100?'var(--success-text)':'var(--text3)'}">${pct}%</span></div><div class="pb"><div class="pf" style="width:${pct}%;background:${pct===100?'var(--success)':'var(--accent)'}"></div></div></div>
     ${diarias.slice(0,3).map(t=>{const d=isCasaTaskDone(t.id,t.freq,done);return`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;color:${d?'var(--text3)':'var(--text2)'}"><span style="color:${d?'var(--success-text)':'var(--border2)'}"><i class="ti ti-${d?'circle-check-filled':'circle'}"></i></span><span style="${d?'text-decoration:line-through':''}">${t.nome}</span></div>`;}).join('')}
-    <button class="btn bp" style="margin-top:8px;font-size:12px" onclick="showMod('casa',document.querySelectorAll('.mn')[2])"><i class="ti ti-home-2"></i>ver todas as tarefas</button></div>`;
+    <button class="btn bp" style="margin-top:8px;font-size:12px" onclick="showMod('casa',document.querySelectorAll('.mn')[3])"><i class="ti ti-home-2"></i>ver todas as tarefas</button></div>`;
 }
 /* ===== v43: Hoje, Hábitos, Metas, Planejador ===== */
 const _lc={};
@@ -4494,6 +4550,8 @@ function hxModal(html){hxClose();const m=document.createElement('div');m.id='hx-
 function hxClose(){const m=document.getElementById('hx-m');if(m)m.remove();}
 function vRefresh(){
   try{renderInicio();}catch(e){console.error(e);}
+  try{renderNavExtra();}catch(e){console.error(e);}
+  try{if(document.getElementById('geral-root'))renderGeral();}catch(e){console.error(e);}
   try{if(document.getElementById('pl-root'))renderAgdPlan();}catch(e){console.error(e);}
   try{if(document.getElementById('mt-hab-root'))renderMetas();}catch(e){console.error(e);}
 }
@@ -4521,7 +4579,7 @@ function plNav(n){
   else plDia=vAdd(plDia,plVis==='dia'?n:n*7);
   renderAgdPlan();
 }
-function plGoDia(k){plDia=k;plVis='dia';showMod('agenda',document.querySelectorAll('.mn')[4]);showAgdScreen('plan',document.querySelectorAll('#nav-agenda .nb')[2]);}
+function plGoDia(k){plDia=k;plVis='dia';showMod('agenda',document.querySelectorAll('.mn')[5]);showAgdScreen('plan',document.querySelectorAll('#nav-agenda .nb')[2]);}
 function plEdit(id,dia,hora){
   const t=id?plGet().find(function(x){return x.id===id;}):null;
   const d=t?t.d:(dia===undefined?plDia:dia);const h=t?t.h:(hora||'');const dur=t?t.dur:30;const cat=t?(t.cat||'pes'):(plFiltro||'pes');
@@ -4887,7 +4945,7 @@ function showMtScreen(id,btn){
   renderMetas();
 }
 function mtNovo(){if(mtTela==='metas')metaModal();else habModal();}
-function mtAbre(id){showMod('metas',document.querySelectorAll('.mn')[5]);showMtScreen(id,document.querySelectorAll('#nav-metas .nb')[id==='habitos'?0:id==='metas'?1:2]);}
+function mtAbre(id){showMod('metas',document.querySelectorAll('.mn')[6]);showMtScreen(id,document.querySelectorAll('#nav-metas .nb')[id==='habitos'?0:id==='metas'?1:2]);}
 
 /* ---------- Início: Hoje ---------- */
 function casaHoje(){try{const done=getCasaDone();const ts=getCasaTasks().filter(function(t){return t.freq==='diario';});return{total:ts.length,feitas:ts.filter(function(t){return isCasaTaskDone(t.id,'diario',done);}).length};}catch(e){return{total:0,feitas:0};}}
@@ -4924,6 +4982,13 @@ function renderInicio(){
   const semana=vWeek(hoje);const DL=['S','T','Q','Q','S','S','D'];
   let wk='';semana.forEach(function(k,i){const t=!!(treinoData[k]&&treinoData[k]!=='descanso'),d=dietaStatus[k]==='ok';const n=tasks.filter(function(x){return x.d===k;}).length;
     wk+='<div class="'+(k===hoje?'hoje':'')+'" onclick="plGoDia(\''+k+'\')">'+DL[i]+'<b>'+vKey2D(k).getDate()+'</b><div class="hj-dots">'+(t?'<i class="t"></i>':'')+(d?'<i class="d"></i>':'')+(n?'<i class="k"></i>':'')+'</div></div>';});
+  let maxSt=0;habGet().filter(function(h){return h.ativo!==false&&h.freq!=='semanal';}).forEach(function(h){maxSt=Math.max(maxSt,habStreak(h));});
+  const kpiHtml='<div class="hj-kpi"><div><b>'+(total-feitos)+'</b><span>pendentes hoje</span></div><div><b>'+maxSt+(maxSt===1?' dia':' dias')+'</b><span>maior sequência</span></div><div><b>'+atras+'</b><span>atrasadas</span></div></div>';
+  const msL=mtGet().slice().sort(function(a,b){return (a.prazo||'9999')<(b.prazo||'9999')?-1:1;}).slice(0,3);
+  let metasHtml='';
+  if(msL.length){metasHtml='<div class="card" style="margin-bottom:12px"><div class="mt-row" style="margin-bottom:8px"><span class="ctitle" style="margin:0"><i class="ti ti-target"></i>Metas de longo prazo</span><button class="pl-link" onclick="mtAbre(\'metas\')">ver todas</button></div>';
+    msL.forEach(function(m){const r=metaProg(m);const p=Math.round(r.p*100);metasHtml+='<div class="lp-row"><div class="mt-row"><span style="font-size:12px">'+escAgd(m.nome)+'</span><span class="mt-sub">'+p+'%'+(r.prazo?' · '+r.prazo:'')+'</span></div><div class="mt-bar'+(p>=100?' ok':'')+'" style="margin-top:4px"><i style="width:'+p+'%"></i></div></div>';});
+    metasHtml+='</div>';}
   el.innerHTML=
    '<div class="hj-grid"><div class="hj-l"><div class="hj-head"><div class="hj-ring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="'+R+'" fill="none" stroke="var(--accent-bg)" stroke-width="7"/><circle cx="38" cy="38" r="'+R+'" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct/100)).toFixed(1)+'"/></svg><div class="t">'+pct+'%</div></div>'
    +'<div><div class="inicio-greeting">Olá, Lara</div><div class="inicio-date">'+feitos+' de '+total+' itens do dia concluídos</div></div></div>'
@@ -4934,7 +4999,7 @@ function renderInicio(){
    +(atras?'<div class="hj-alert" onclick="plGoDia(\''+hoje+'\')"><i class="ti ti-alert-triangle"></i>'+atras+(atras===1?' tarefa atrasada':' tarefas atrasadas')+' · revisar no planejador</div>':'')
    +'<div style="margin-top:4px">'+plChips()+'</div><div style="display:flex;justify-content:space-between;align-items:center"><div class="hj-sec" style="margin-bottom:0">Agenda de hoje</div><button class="pl-link" onclick="plEdit(null,\''+hoje+'\')">+ tarefa</button></div>'
    +(lista||'<div class="mt-sub" style="padding:8px 2px">nada com horário marcado</div>')
-   +'</div><div class="hj-r"><div class="hj-sec" style="margin-top:0">Durante o dia</div>'+'<div class="hj-dur">'+(dur||'<div class="mt-sub" style="padding:8px 2px">nada pendente</div>')+'</div>'
+   +'</div><div class="hj-r">'+kpiHtml+metasHtml+'<div class="hj-sec" style="margin-top:0">Durante o dia</div>'+'<div class="hj-dur">'+(dur||'<div class="mt-sub" style="padding:8px 2px">nada pendente</div>')+'</div>'
    +'<div class="card" style="margin-top:12px"><div class="ctitle"><i class="ti ti-calendar-week"></i>Semana</div><div class="hj-wk">'+wk+'</div><div class="mt-sub" style="margin-top:8px"><span style="color:var(--accent)">&#9679;</span> treino &nbsp;<span style="color:var(--success)">&#9679;</span> dieta &nbsp;<span style="color:var(--warning)">&#9679;</span> tarefas</div></div>'
    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn bp" style="margin:0" onclick="mtAbre(\'habitos\')"><i class="ti ti-repeat"></i>hábitos</button><button class="btn bp" style="margin:0" onclick="mtAbre(\'metas\')"><i class="ti ti-target"></i>metas</button></div>'
    +'<div id="notas-inicio-box" style="margin-top:12px"></div></div></div>';
@@ -4943,7 +5008,73 @@ function renderInicio(){
 
 function navToggle(){const m=document.body.classList.toggle('nav-min');try{localStorage.setItem('navMin',m?'1':'0');}catch(e){}navIcone();}
 function navIcone(){const m=document.body.classList.contains('nav-min');const i=document.querySelector('#nav-tg i');if(i)i.className='ti '+(m?'ti-layout-sidebar-left-expand':'ti-layout-sidebar-left-collapse');}
-(function(){try{if(localStorage.getItem('navMin')==='1')document.body.classList.add('nav-min');}catch(e){}document.querySelectorAll('.mn').forEach(function(b){b.title=b.getAttribute('aria-label')||'';});navIcone();})();
+(function(){try{if(localStorage.getItem('navMin')==='1')document.body.classList.add('nav-min');}catch(e){}document.querySelectorAll('.mn').forEach(function(b){b.title=b.getAttribute('aria-label')||'';});navIcone();try{renderNavExtra();}catch(e){}})();
+/* ---------- Visão geral ---------- */
+function geralArea(id){plFiltro=id;plVis='semana';plDia=getTodayKey();showMod('agenda',document.querySelectorAll('.mn')[5]);showAgdScreen('plan',document.querySelectorAll('#nav-agenda .nb')[2]);}
+function renderGeral(){
+  const root=document.getElementById('geral-root');if(!root)return;
+  const hoje=getTodayKey();const hd=vKey2D(hoje);
+  const ini=new Date(hd.getFullYear(),hd.getMonth(),1);const fimR=new Date(hd.getFullYear(),hd.getMonth()+4,1);
+  const total=Math.round((fimR-ini)/86400000);
+  const pos=function(k){const d=vKey2D(k);return Math.max(0,Math.min(100,(d-ini)/86400000/total*100));};
+  const tasks=plGet();const sem=vWeek(hoje);
+  const abertas=tasks.filter(function(t){return !t.f;}).length;
+  const feitasSem=tasks.filter(function(t){return t.f&&t.fts&&sem.indexOf(dateKey(new Date(t.fts)))>=0;}).length;
+  const habs=habGet().filter(function(h){return h.ativo!==false;});
+  const taxas=habs.map(function(h){let c=0;for(let i=0;i<30;i++){if(habOk(h,vAdd(hoje,-i)))c++;}return {h:h,p:h.freq==='semanal'?Math.min(1,c/((h.alvo||1)*30/7)):c/30};});
+  const media=taxas.length?Math.round(taxas.reduce(function(s,x){return s+x.p;},0)/taxas.length*100):0;
+  const ms=mtGet();
+  const kp=function(n,l){return '<div><b>'+n+'</b><span>'+l+'</span></div>';};
+  let h='<div class="hj-kpi" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">'+kp(abertas,'tarefas abertas')+kp(feitasSem,'concluídas na semana')+kp(ms.length,'metas ativas')+kp(media+'%','hábitos nos últimos 30 dias')+'</div>';
+  // linha do tempo
+  const linhas=[];
+  ms.forEach(function(m){if(!m.prazo)return;const r=metaProg(m);let s=hoje;const ts=parseInt(String(m.id).slice(1),10);if(ts>1e12)s=dateKey(new Date(ts));
+    linhas.push({n:m.nome,a:s<dateKey(ini)?dateKey(ini):s,b:m.prazo,c:'#6a5acd',t:Math.round(r.p*100)+'%',meta:true});});
+  const evs=getEventosAgenda().filter(function(e){return (e.data<=dateKey(new Date(fimR.getTime()-86400000))&&agdFimDe(e)>=dateKey(ini)&&agdFimDe(e)>=hoje);}).sort(function(a,b){return a.data<b.data?-1:1;});
+  evs.slice(0,14).forEach(function(e){linhas.push({n:e.titulo,a:e.data,b:agdFimDe(e),c:e.cor||'#2a9d8f',t:'',meta:false});});
+  let meses='';for(let i=0;i<4;i++){const m0=new Date(ini.getFullYear(),ini.getMonth()+i,1);const m1=new Date(ini.getFullYear(),ini.getMonth()+i+1,1);meses+='<div style="width:'+((m1-m0)/86400000/total*100)+'%">'+MESES_PT[m0.getMonth()]+'</div>';}
+  let tl='<div class="card"><div class="ctitle"><i class="ti ti-timeline"></i>Próximos 4 meses</div>';
+  if(!linhas.length)tl+='<div class="empty">nenhuma meta com prazo nem compromisso futuro. Crie metas com prazo e compromissos na agenda para vê-los aqui.</div>';
+  else{
+    tl+='<div class="gv"><div class="gv-r gv-ax"><div class="gv-l"></div><div class="gv-t gv-m">'+meses+'</div></div>';
+    linhas.forEach(function(x){const a=pos(x.a),b=Math.max(pos(x.b),a+1.2);
+      tl+='<div class="gv-r"><div class="gv-l" title="'+escAgd(x.n)+'">'+escAgd(x.n)+'</div><div class="gv-t"><div class="gv-bar" style="left:'+a+'%;width:'+(b-a)+'%;background:'+x.c+(x.meta?'':';opacity:.85')+'">'+x.t+'</div></div></div>';});
+    tl+='<div class="gv-hoje" style="left:calc(var(--gvl) + (100% - var(--gvl))*'+(pos(hoje)/100)+')"></div></div>';
+  }
+  tl+='</div>';
+  // por area
+  let ar='<div class="hab-grid">';
+  PL_CATS.forEach(function(c){
+    const ts=tasks.filter(function(t){return (t.cat||'pes')===c.id;});
+    const ab=ts.filter(function(t){return !t.f;});const at=ab.filter(function(t){return t.d&&t.d<hoje;}).length;
+    const f7=ts.filter(function(t){return t.f&&t.fts&&Date.now()-t.fts<7*86400000;}).length;
+    const prox=ab.filter(function(t){return t.d&&t.d>=hoje;}).sort(function(a,b){return (a.d+(a.h||''))<(b.d+(b.h||''))?-1:1;}).slice(0,3);
+    ar+='<div class="card" style="border-top:3px solid '+c.cor+';cursor:pointer" onclick="geralArea(\''+c.id+'\')"><div class="mt-row" style="margin-bottom:6px"><span style="font-size:13px;font-weight:600">'+c.nome+'</span><span class="mt-sub">'+ab.length+' abertas</span></div>'
+      +'<div class="mt-sub" style="margin-bottom:6px">'+f7+' concluídas em 7 dias'+(at?' · <span style="color:var(--danger)">'+at+' atrasadas</span>':'')+'</div>';
+    if(prox.length)prox.forEach(function(t){const d=vKey2D(t.d);ar+='<div style="font-size:12px;padding:3px 0;border-top:.5px solid var(--border)"><span class="mt-sub">'+d.getDate()+'/'+(d.getMonth()+1)+(t.h?' '+t.h:'')+'</span> '+escAgd(t.t)+'</div>';});
+    else ar+='<div class="mt-sub">nada agendado</div>';
+    ar+='</div>';
+  });
+  ar+='</div>';
+  // habitos 30 dias
+  let hb='<div class="card"><div class="ctitle"><i class="ti ti-repeat"></i>Hábitos nos últimos 30 dias</div>';
+  if(!taxas.length)hb+='<div class="empty">nenhum hábito</div>';
+  taxas.forEach(function(x){const p=Math.round(x.p*100);hb+='<div class="lp-row"><div class="mt-row"><span style="font-size:12px">'+escAgd(x.h.nome)+'</span><span class="mt-sub">'+p+'%</span></div><div class="mt-bar'+(p>=80?' ok':'')+'" style="margin-top:4px"><i style="width:'+p+'%"></i></div></div>';});
+  hb+='</div>';
+  root.innerHTML=h+'<div class="geral-2c"><div>'+tl+'<div class="hj-sec">Por área</div>'+ar+'</div><div>'+hb+'</div></div>';
+}
+
+function renderNavExtra(){
+  const el=document.getElementById('nav-extra');if(!el)return;
+  const tasks=plGet().filter(function(t){return !t.f;});
+  let h='<div class="lab">Áreas</div>';
+  PL_CATS.forEach(function(c){const n=tasks.filter(function(t){return (t.cat||'pes')===c.id;}).length;
+    h+='<div class="cat'+(plFiltro===c.id?' on':'')+'" onclick="plSetFiltro(\''+c.id+'\')"><i style="background:'+c.cor+'"></i>'+c.nome+'<b>'+n+'</b></div>';});
+  const ms=mtGet().slice().sort(function(a,b){return (a.prazo||'9999')<(b.prazo||'9999')?-1:1;}).slice(0,4);
+  if(ms.length){h+='<div class="lab">Longo prazo</div>';
+    ms.forEach(function(m){const r=metaProg(m);h+='<div class="lp" onclick="mtAbre(\'metas\')">'+escAgd(m.nome)+'<div class="bar"><i style="width:'+Math.round(r.p*100)+'%"></i></div></div>';});}
+  el.innerHTML=h;
+}
 function renderInicioOld(){
   const el=document.getElementById('inicio-content');if(!el)return;
   const hoje=new Date();
@@ -5510,7 +5641,7 @@ function renderInicioAgenda(){
       <div class="prox-event-info"><div class="prox-event-title">${e.titulo}</div><div class="prox-event-time">${agdHoraTxt(e)||'dia inteiro'}${agdFmtPeriodo(e)?' · '+agdFmtPeriodo(e):''}${e.obs?' · '+e.obs:''}</div></div>
     </div>`;
   });
-  html+=`<button class="btn bp" style="margin-top:8px;font-size:12px" onclick="showMod('agenda',document.querySelectorAll('.mn')[4]);showAgdScreen('proximos',document.querySelectorAll('#nav-agenda .nb')[1])"><i class="ti ti-calendar"></i>ver todos</button></div>`;
+  html+=`<button class="btn bp" style="margin-top:8px;font-size:12px" onclick="showMod('agenda',document.querySelectorAll('.mn')[5]);showAgdScreen('proximos',document.querySelectorAll('#nav-agenda .nb')[1])"><i class="ti ti-calendar"></i>ver todos</button></div>`;
   return html;
 }
 
@@ -6124,7 +6255,7 @@ function renderInicioFaculdade(){
     html+=`<div class="sec-hdr" style="margin-top:8px">trabalhos pendentes</div>`;
     pend.forEach(t=>{const v=t.data&&t.data<hk;html+=`<div class="row"><span class="rl">${escCr(t.nome)}</span><span class="rv ${v?'r':'a'}">${t.data?cronoKeyFmt(t.data):'sem data'}</span></div>`;});
   }
-  html+=`<button class="btn bp" style="margin-top:8px;font-size:12px" onclick="showMod('faculdade',document.querySelectorAll('.mn')[5]);showFacScreen('semana',document.querySelector('#nav-faculdade .nb'))"><i class="ti ti-school"></i>ver semana</button></div>`;
+  html+=`<button class="btn bp" style="margin-top:8px;font-size:12px" onclick="showMod('faculdade',document.querySelectorAll('.mn')[6]);showFacScreen('semana',document.querySelector('#nav-faculdade .nb'))"><i class="ti ti-school"></i>ver semana</button></div>`;
   return html;
 }
 
